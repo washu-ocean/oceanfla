@@ -612,7 +612,7 @@ def find_continuous_vars(cv_paths: list[str]|str,
     for cv_path in cv_paths:
         cv_path = Path(cv_path)
         if cv_path.is_dir():
-            possible_file_matches.extend(sorted(cv_paths.glob(f"**/[!.]*task-{task}*_{required_suffix}.[tc]sv")))
+            possible_file_matches.extend(sorted(cv_path.glob(f"**/[!.]*task-{task}*_{required_suffix}.[tc]sv")))
         elif cv_path.is_file() and (cv_path.suffix == ".csv" or cv_path.suffix == ".tsv"):
             cv_ents = parse_file_entities(str(cv_path.resolve()))
             if ("task" in cv_ents) and (cv_ents["task"] == task)\
